@@ -1,0 +1,1083 @@
+body.market {
+  --paper: #fbf4e8;
+  --ink: #292641;
+  --accent: #ac322b;
+  --sub: #655751;
+  --line: #e5dac8;
+  --soft: #ffe1cb;
+  --dim: #f0e7d6;
+}
+.market #studio {
+  max-width: 1440px;
+}
+.market .titleRow h2 {
+  font-size: clamp(24px, 2.4vw, 36px);
+}
+.marketGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(380px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.liveCard {
+  background: #26223e;
+  color: #fff8d7;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 14px 28px #3e22412a;
+}
+.liveTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 21px;
+  font-size: 15px;
+}
+.lite {
+  width: 9px;
+  height: 9px;
+  background: #ffd481;
+  box-shadow: 0 0 11px 3px #ffb53b61;
+  border-radius: 50%;
+}
+#timeCode,
+.codeTag,
+.tillGrid b,
+.smallStats strong {
+  font: 660 17px var(--mono);
+}
+.codeTag {
+  background: #f4e6d3;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+#street,
+#lines,
+.historyPlot {
+  width: 100%;
+  height: auto;
+}
+.streetFrame {
+  position: relative;
+  aspect-ratio: 10/7;
+  contain: strict;
+  width: 100%;
+}
+#street {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tillGrid,
+.smallStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+  gap: 6px;
+}
+.tillGrid {
+  padding: 18px 8px 20px;
+}
+.tillGrid > div + div {
+  border-left: 1px solid #fffeef29;
+}
+.tillGrid span,
+.smallStats span {
+  display: block;
+  font-weight: 550;
+  font-size: 14px;
+  color: #f4dcbb;
+  margin-bottom: 5px;
+}
+.tillGrid b,
+.smallStats strong {
+  font-size: clamp(20px, 2vw, 29px);
+}
+.contextLine,
+.legendLine {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.roleOption {
+  display: flex;
+  align-items: center;
+}
+.market .planBox {
+  gap: 21px;
+}
+.roleOption {
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 660;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.roleOption .seg {
+  min-width: 66%;
+}
+.roleOption .seg button {
+  flex: 1;
+  white-space: nowrap;
+}
+.ledgerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+}
+.ledgerRow span {
+  color: var(--sub);
+}
+.ledgerRow b {
+  font: 650 18px var(--mono);
+}
+.totalBar {
+  background: #fff4df;
+  border-radius: 15px;
+  padding: 14px 18px;
+}
+.totalBar b {
+  font-size: 24px;
+  color: #882918;
+}
+.totalBar p {
+  color: #9d2916;
+}
+.market .solid.stretch {
+  min-height: 54px;
+  font-size: 18px;
+}
+.policy {
+  display: grid;
+  gap: 9px;
+}
+.market .policy button {
+  display: grid;
+  justify-content: stretch;
+  text-align: left;
+  gap: 6px;
+  padding: 15px 16px;
+  font-size: 16px;
+}
+.policy button small {
+  font-weight: 500;
+  color: var(--sub);
+  font-size: 14px;
+}
+.policy [aria-pressed='true'] {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.legendLine {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.legendLine b:first-child {
+  color: #ab3725;
+}
+.legendLine b:last-child {
+  color: #085e60;
+}
+.tickStrip {
+  font: 630 13px var(--mono);
+  padding: 0 8px;
+}
+.noticeMarket {
+  background: #fff0cb;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 630;
+}
+.statBoards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-block: 17px;
+}
+.profit {
+  font: 720 24px var(--mono);
+  color: #0a6357;
+}
+.smallStats {
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+}
+.smallStats span {
+  color: var(--sub);
+}
+.smallStats strong {
+  font-size: 22px;
+}
+.takeHome {
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at 90% 20%, #903835 0%, #722c3f 70%);
+  color: #fff2d8;
+  display: flex;
+  align-items: center;
+}
+.takeHome > div {
+  display: grid;
+  padding: clamp(22px, 4vw, 48px);
+  gap: 18px;
+}
+.takeHome h3 {
+  font-size: 26px;
+}
+.takeHome .over {
+  color: #ffcb74;
+}
+.comparisonMarket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #2c2543;
+  color: #fff;
+  border-radius: 14px;
+  padding: 15px 22px;
+}
+.comparisonMarket strong {
+  color: #ffdf90;
+}
+.books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.books > div {
+  display: grid;
+  gap: 13px;
+  background: #fbf6ee;
+  padding: 18px;
+  border-radius: 13px;
+}
+.books .ledgerRow {
+  font-size: 14px;
+}
+.transactions summary {
+  display: grid;
+  grid-template-columns: 45px 68px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.transactions .entry > div {
+  display: grid;
+  gap: 10px;
+  background: #f5f3ed;
+  padding: 13px;
+  line-height: 1.55;
+}
+@media (max-width: 1100px) {
+  .marketGrid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(388px, 1fr);
+    gap: 15px;
+  }
+  .market .planBox {
+    gap: 16px;
+  }
+  .books {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 870px) {
+  .marketGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 660px;
+    margin: auto;
+  }
+  .marketGrid > .stack {
+    gap: 10px;
+  }
+  .statBoards {
+    gap: 12px;
+  }
+  .market .smallStats strong {
+    font-size: 18px;
+  }
+  .roleOption .seg button {
+    padding-inline: 8px;
+  }
+  .market .titleRow {
+    max-width: 660px;
+    margin-inline: auto;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .statBoards,
+  .books {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .market .titleRow h2 {
+    font-size: 22px;
+  }
+  .liveCard {
+    border-radius: 17px;
+  }
+  .liveTop {
+    padding: 10px 15px;
+  }
+  .tillGrid {
+    padding: 11px 4px 15px;
+  }
+  .tillGrid span {
+    font-size: 12px;
+  }
+  .market .planBox {
+    padding: 13px;
+  }
+  .contextLine {
+    font-size: 13px;
+  }
+  .market .roleOption {
+    font-size: 13px;
+  }
+  .roleOption .seg {
+    max-width: 100%;
+  }
+  .market .titleRow button {
+    min-height: 38px;
+  }
+  .transactions summary {
+    font-size: 13px;
+    gap: 4px;
+    grid-template-columns: 29px 46px minmax(0, 1fr) auto;
+  }
+  .market .eventBox {
+    gap: 12px;
+  }
+  .market .policy button {
+    padding: 11px 13px;
+  }
+}
+@media (max-width: 369px) {
+  .market .planBox {
+    padding: 10px;
+  }
+  .roleOption .seg {
+    width: 100%;
+  }
+  .market .titleRow .actions {
+    gap: 6px;
+  }
+  .market .titleRow button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+}
+
+@media screen {
+  body.market {
+    --paper: #f9f0e3;
+    --ink: #322432;
+    --sub: #675151;
+    --line: #e4d7c4;
+    --accent: #912e25;
+    --soft: #ffdfc8;
+    --dim: #f3e6d2;
+  }
+  .market:has(.marketGrid) {
+    background:
+      radial-gradient(ellipse at 70% 4%, #6830475c 0, transparent 55%),
+      radial-gradient(ellipse at 0% 70%, #50264655, transparent 75%), #1d172a;
+  }
+  .market:has(.marketGrid) .studioHead {
+    color: #fff8e5;
+    min-height: 73px;
+    padding: 12px 0;
+  }
+  .market:has(.marketGrid) .studioHead .sign {
+    background: #ffe0a1;
+    color: #5f1b20;
+    border-radius: 13px;
+  }
+  .market:has(.marketGrid) .signature > div > span {
+    color: #eee0db;
+  }
+  .market:has(.marketGrid) .studioHead nav {
+    background: #180d1e70;
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+  }
+  .market:has(.marketGrid) .studioHead nav button {
+    color: #eddbdb;
+    border-radius: 13px;
+    padding-inline: 16px;
+  }
+  .market:has(.marketGrid) .studioHead nav button[aria-current] {
+    background: #fff6df;
+    color: #371f32;
+  }
+  .market:has(.marketGrid) .studioHead .ghost,
+  .market:has(.marketGrid) .studioHead .help {
+    color: #fff0e5;
+  }
+  .market:has(.marketGrid) .studioHead .export {
+    background: #ffda95;
+    color: #431d21;
+  }
+  .market:has(.marketGrid) .studioHead :is(.ghost, .help):hover,
+  .market:has(.marketGrid) .studioHead nav button:not([aria-current]):hover {
+    background: #fee6d615;
+  }
+  .market:has(.marketGrid) .titleRow {
+    border-top: 1px solid #fff2;
+    padding-top: 17px;
+    margin: 1px 0 18px;
+    gap: 11px;
+    color: #fff6dd;
+  }
+  .market .titleRow h2 {
+    font-family: 'Songti TC', 'Noto Serif TC', Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+  .market:has(.marketGrid) .titleRow button {
+    color: #fff1dd;
+    border: 1px solid #fff3;
+    background: #ffffff10;
+  }
+  .market:has(.marketGrid) .titleRow .solid {
+    color: #37132d;
+    background: #ffdc87;
+  }
+  .market:has(.marketGrid) .titleRow .tinted {
+    border-color: #f8b16a55;
+    background: #fb994019;
+    color: #ffdc96;
+  }
+  .market .codeTag {
+    color: #e5d8df;
+    background: none;
+    padding-inline: 5px;
+  }
+  .market .marketGrid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(370px, 1fr);
+    gap: clamp(15px, 1.7vw, 28px);
+  }
+  .market .liveCard {
+    background: #2e2037;
+    border-radius: 22px;
+    border: 1px solid #ffffff20;
+    box-shadow: 0 19px 35px #0c071d40;
+  }
+  .market .liveTop {
+    padding: 13px 21px;
+    font-size: 14px;
+    background: linear-gradient(120deg, #43263c, #341e35);
+    color: #fff1cb;
+  }
+  .market .tillGrid {
+    padding: 15px 6px 17px;
+  }
+  .market .tillGrid span {
+    color: #d9c6d1;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+  .market .tillGrid b {
+    color: white;
+    letter-spacing: -0.03em;
+  }
+  .market .tillGrid div:last-child b {
+    color: #ffdb95;
+  }
+  .market .tillGrid > div + div {
+    border-left: 1px solid #fef1da20;
+  }
+  .market .contextLine {
+    color: #ecdadc;
+    padding-inline: 6px;
+    font-size: 13px;
+    gap: 9px;
+  }
+  .market .tickStrip {
+    color: #f6dadd;
+  }
+  .market .tickStrip input {
+    accent-color: #ffbb79;
+  }
+  .market button.shelfTap {
+    position: absolute;
+    left: 33.65%;
+    width: 15.7%;
+    top: 36.8%;
+    height: 22%;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    border-radius: 10%;
+  }
+  .market button.shelfTap[data-act='shelf:1'] {
+    left: 50.65%;
+  }
+  .market button.shelfTap:focus-visible,
+  .market button.shelfTap:hover {
+    box-shadow:
+      0 0 0 3px #ffeb91,
+      0 0 23px #ffce4d9e;
+    outline: 0;
+    background: #ffebba27;
+  }
+  .market .planBox,
+  .market .eventBox,
+  .market .panel.reportBoard {
+    border-radius: 21px;
+    background: #fff9eb;
+    border-color: #fff1d7;
+  }
+  .market .planBox,
+  .market .eventBox {
+    padding: clamp(16px, 1.5vw, 23px);
+    gap: 16px;
+  }
+  .goodsRack {
+    display: grid;
+    gap: 12px;
+  }
+  .market .billItem {
+    padding: 11px 14px 14px;
+    border-radius: 16px;
+    border: 1px solid #e1cfaf;
+    display: grid;
+    gap: 7px;
+    background: #fffefa;
+    transition: border-color 0.15s;
+  }
+  .market .firstRack {
+    background: linear-gradient(125deg, #ffedc9, #fff5e4 88%);
+    border-color: #e1ae63;
+  }
+  .market .billItem button.pickToy {
+    padding: 0;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    line-height: 1.45;
+    border: 0;
+    text-align: left;
+    background: transparent;
+  }
+  .market .productIcon {
+    width: 65px;
+    height: auto;
+    filter: drop-shadow(1px 4px 2px #66251529);
+  }
+  .market .pickToy span {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+  }
+  .market .pickToy strong {
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    font-weight: 730;
+  }
+  .market .pickToy small {
+    font-size: 13px;
+    color: var(--sub);
+    font-weight: 560;
+  }
+  .market .pickToy b {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 660;
+    background: #f2eade;
+    color: #69504c;
+    padding: 6px 11px;
+    min-height: 34px;
+    border-radius: 24px;
+  }
+  .market .pickToy[aria-pressed='true'] b {
+    color: #ffefd7;
+    background: #8c301f;
+  }
+  .market .pickToy:hover:enabled b {
+    box-shadow: 0 0 0 2px #e7aa75;
+  }
+  .market .pickToy:disabled {
+    opacity: 1;
+  }
+  .steppers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .unitsStep {
+    min-width: 0;
+    text-align: center;
+    display: grid;
+    gap: 5px;
+  }
+  .unitsStep > span {
+    font-weight: 610;
+    font-size: 12px;
+    color: var(--sub);
+  }
+  .adjust {
+    background: #f4eadd;
+    display: grid;
+    align-items: center;
+    padding: 3px;
+    gap: 3px;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    border-radius: 13px;
+  }
+  .market .firstRack .adjust {
+    background: #f5e0bf;
+  }
+  .market .adjust button.small {
+    background: #fffdf7;
+    padding: 0;
+    width: 38px;
+    min-width: 0;
+    min-height: 38px;
+    height: 38px;
+    color: #673125;
+    box-shadow: 0 1px 4px #6b2a1617;
+    border: 0;
+    border-radius: 10px;
+  }
+  .market .adjust .amountEdit {
+    background: none;
+    padding: 0;
+    font: 690 18px/1.3 var(--mono);
+    min-height: 37px;
+    letter-spacing: -0.04em;
+    border: none;
+  }
+  .market .adjust button:hover:enabled {
+    background: #fff7e4;
+    box-shadow: 0 0 0 1px #956038;
+  }
+  .market .roleOption .seg button {
+    background: transparent;
+    min-height: 38px;
+    padding: 6px 11px;
+  }
+  .market .roleOption .seg button[aria-pressed='true'] {
+    background: #fffef8;
+    color: #7f2617;
+  }
+  .market .roleOption .seg {
+    background: #ebdfca;
+    padding: 4px;
+  }
+  .market .shelfHelp {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .market .moneyKey {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: -7px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #644b45;
+  }
+  .market .moneyKey span {
+    text-align: left;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .market .moneyKey i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+  .market .moneyKey b {
+    display: block;
+    color: var(--ink);
+    font: 650 14px/1.45 var(--mono);
+  }
+  .market .spendBar {
+    height: 7px;
+    position: relative;
+    width: 100%;
+    display: flex;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .market .moneyKey span:nth-child(1) i,
+  .market .spendBar i:nth-child(1) {
+    background: #614453;
+  }
+  .market .moneyKey span:nth-child(2) i,
+  .market .spendBar i:nth-child(2) {
+    background: #e39823;
+  }
+  .market .moneyKey span:nth-child(3) i,
+  .market .spendBar i:nth-child(3) {
+    background: #b94236;
+  }
+  .market .moneyKey span:nth-child(4) i,
+  .market .spendBar i:nth-child(4) {
+    background: #43816c;
+  }
+  .market .spendBar em {
+    position: absolute;
+    inset: 0 0 0 auto;
+    border-left: 2px solid white;
+    background: repeating-linear-gradient(-45deg, #fff9 0px 3px, #862119 3px 6px);
+  }
+  .market .totalBar {
+    background: transparent;
+    padding: 0 4px;
+    border-radius: 0;
+    margin-top: -6px;
+  }
+  .market .totalBar .ledgerRow b {
+    font-size: 25px;
+    color: #206452;
+  }
+  .market .totalBar:has([role='alert']) .ledgerRow b {
+    color: #92251e;
+  }
+  .market .totalBar p {
+    font-size: 14px;
+    margin: 4px 0;
+  }
+  .market .planBox .solid.stretch {
+    background: linear-gradient(180deg, #bb402e, #a02d21);
+    box-shadow:
+      0 4px 1px #6c211c,
+      0 7px 12px #96301523;
+    min-height: 51px;
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+  .market .planBox .solid.stretch:hover:enabled {
+    background: #be432a;
+  }
+  .market .eventBox .noticeMarket {
+    display: flex;
+    gap: 10px;
+    padding: 14px;
+    background: #fae6b6;
+    border-radius: 14px;
+    border-color: #f2cb91;
+    justify-content: space-between;
+    font-size: 15px;
+  }
+  .market .eventBox .noticeMarket:enabled:hover {
+    background: #fcd899;
+  }
+  .market .policy button {
+    background: #fffef9;
+    padding: 12px 14px;
+    gap: 5px;
+  }
+  .market .policy button[aria-pressed='true'] {
+    background: #ffe7c1;
+    border-color: #802820;
+  }
+  .market .policy button:hover:enabled {
+    border-color: #b0492a;
+  }
+  .market .policy button small {
+    font-size: 13px;
+  }
+  .market .amountSheet {
+    text-align: center;
+  }
+  .market .amountSheet output {
+    display: block;
+    font: 700 50px var(--mono);
+    color: #992e24;
+  }
+  .market .amountSheet .actions {
+    justify-content: center;
+  }
+  .market .amountSheet .row {
+    margin-top: -13px;
+  }
+  .market .receiptSlip {
+    background: #fff8eb;
+    padding: 18px;
+    border-radius: 15px;
+  }
+  .market .receiptSlip strong {
+    font-size: 21px;
+  }
+  .market .receiptSlip > .row {
+    padding-bottom: 13px;
+    border-bottom: 1px dashed #ac895b;
+  }
+  .market .receiptSlip .ledgerRow {
+    text-align: right;
+    font-size: 14px;
+  }
+  .market .receiptSlip .ledgerRow span {
+    text-align: left;
+  }
+  .market .ledgerRow b {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 871px) and (max-height: 820px) {
+    .market:has(.marketGrid) .titleRow {
+      padding-top: 11px;
+      margin: 0 0 12px;
+    }
+    .market .liveTop {
+      padding-block: 10px;
+    }
+    .market .tillGrid {
+      padding: 11px 4px;
+    }
+    .market .planBox,
+    .market .eventBox {
+      padding: 15px 17px;
+      gap: 12px;
+    }
+    .market .billItem {
+      padding: 9px 12px 13px;
+      gap: 4px;
+    }
+    .market .productIcon {
+      width: 54px;
+    }
+    .market .marketGrid > .stack {
+      gap: 10px;
+    }
+  }
+  @media (min-width: 871px) and (max-width: 1110px) {
+    .market .marketGrid {
+      grid-template-columns: minmax(0, 1.23fr) minmax(390px, 1fr);
+    }
+    .market .billItem {
+      padding: 9px 12px 13px;
+      gap: 6px;
+    }
+    .market .planBox,
+    .market .eventBox {
+      padding: 15px;
+      gap: 13px;
+    }
+    .market .adjust {
+      grid-template-columns: 35px minmax(0, 1fr) 35px;
+    }
+    .market .adjust button.small {
+      width: 35px;
+      min-width: 35px;
+    }
+    .market .roleOption .seg button {
+      font-size: 13px;
+    }
+    .market .productIcon {
+      width: 55px;
+    }
+  }
+  @media (max-width: 870px) {
+    .market .marketGrid {
+      grid-template-columns: 100%;
+      gap: 15px;
+      max-width: 638px;
+    }
+    .market:has(.marketGrid) .titleRow {
+      max-width: 638px;
+      margin: 0 auto 14px;
+      padding-top: 10px;
+    }
+    .market .productIcon {
+      width: 61px;
+    }
+    .market .planBox {
+      gap: 14px;
+      padding: 16px;
+    }
+    .market:has(.marketGrid) .studioHead {
+      min-height: 0;
+      padding: 8px 0 10px;
+    }
+    .market .liveTop {
+      padding: 10px 17px;
+    }
+    .market .tillGrid {
+      padding: 10px 4px 13px;
+    }
+    .market .contextLine {
+      font-size: 12px;
+    }
+    .market .billItem {
+      padding: 10px 12px;
+    }
+    .market .shelfHelp {
+      font-size: 12.5px;
+    }
+    .market .eventBox {
+      gap: 12px;
+      padding: 17px;
+    }
+  }
+  @media (max-width: 540px) {
+    .market:has(.marketGrid) .studioHead nav button {
+      padding: 7px;
+    }
+    .market:has(.marketGrid) .titleRow {
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .market:has(.marketGrid) .titleRow h2 {
+      font-size: 21px;
+    }
+    .market:has(.marketGrid) .titleRow button {
+      font-size: 13px;
+      min-height: 35px;
+      padding: 6px 9px;
+    }
+    .market .titleRow .actions {
+      gap: 6px;
+    }
+    .market .codeTag {
+      font-size: 12px;
+      padding: 4px;
+    }
+    .market .marketGrid {
+      gap: 11px;
+    }
+    .market .liveTop {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .market .liveCard {
+      border-radius: 16px;
+    }
+    .market #timeCode {
+      font-size: 14px;
+    }
+    .market .tillGrid b {
+      font-size: 19px;
+    }
+    .market .tillGrid span {
+      font-size: 12px;
+      margin-bottom: 1px;
+    }
+    .market .planBox,
+    .market .eventBox {
+      border-radius: 17px;
+      padding: 11px;
+      gap: 12px;
+    }
+    .market .goodsRack {
+      gap: 8px;
+    }
+    .market .billItem {
+      padding: 9px 10px 10px;
+      gap: 5px;
+      border-radius: 14px;
+    }
+    .market .productIcon {
+      width: 54px;
+    }
+    .market .pickToy strong {
+      font-size: 16px;
+    }
+    .market .pickToy small {
+      font-size: 12px;
+    }
+    .market .pickToy b {
+      padding: 5px 7px;
+      font-size: 12px;
+    }
+    .market .steppers {
+      gap: 9px;
+    }
+    .market .adjust {
+      grid-template-columns: 37px minmax(0, 1fr) 37px;
+    }
+    .market .adjust button.small {
+      width: 37px;
+      min-width: 37px;
+      min-height: 39px;
+      height: 39px;
+    }
+    .market .adjust .amountEdit {
+      font-size: 16px;
+    }
+    .market .unitsStep {
+      gap: 3px;
+    }
+    .market .contextLine {
+      padding-inline: 2px;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .market .tickStrip {
+      font-size: 12px;
+    }
+    .market .roleOption .seg button {
+      font-size: 13px;
+    }
+    .market .policy button {
+      padding: 10px;
+    }
+  }
+  @media (max-width: 370px) {
+    .market .adjust {
+      grid-template-columns: 31px minmax(0, 1fr) 31px;
+      gap: 0;
+    }
+    .market .adjust button.small {
+      width: 31px;
+      min-width: 31px;
+    }
+    .market .steppers {
+      gap: 6px;
+    }
+    .market .adjust .amountEdit {
+      font-size: 14px;
+    }
+    .market .billItem button.pickToy {
+      gap: 6px;
+    }
+    .market .pickToy b {
+      padding: 4px 6px;
+    }
+    .market .pickToy small {
+      font-size: 11px;
+    }
+    .market .productIcon {
+      width: 44px;
+    }
+    .market .tickStrip {
+      font-size: 10px;
+    }
+  }
+}
+
+.market #lines {
+  cursor: crosshair;
+}
+.market .liveCard #street {
+  touch-action: pan-y;
+}
+.market .tickStrip input {
+  height: 32px;
+}
+.market .tickStrip .row {
+  font-size: 13px;
+}
+@media (max-width: 380px) {
+  .market .tickStrip .row {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
