@@ -1,14 +1,35 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "fair-stall",
+  "name": {
+    "zh-HK": "今晚我開檔",
+    "en": "Night Market"
+  },
+  "tagline": {
+    "zh-HK": "隔鄰攤位減價，你的隊伍為何反而愈來愈長？",
+    "en": "Your neighbour cuts prices. Why is your queue still growing?"
+  },
+  "description": {
+    "zh-HK": "在年宵攤位決定入貨和分工。逐筆核對收支與流失顧客，用同一批顧客只改一項決策再試。",
+    "en": "Stock a fair stall and run the queues. Follow the till and lost sales, then change just one decision for the same crowd."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "cross",
+    "maths"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
-  "screenshots": []
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-028-fair-stall",
+  "author": "DD365",
+  "screenshots": [
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-028-fair-stall/main/catalogue/preview.webp"
+  ],
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-028-fair-stall/main/catalogue/icon.png"
 }
