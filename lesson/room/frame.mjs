@@ -1,3 +1,7 @@
+import { keptWords, keepPanel } from '../../lib/i18n.ts'
+import { browserShelf } from '../../lib/browser-shelf.ts'
+import { portalShelf } from '../../lib/portal-shelf.ts'
+import { isKept, keptButtons, keptState, onKept, openKept, pressKept, chooseKept, whenProjectReady } from '../kept.mjs'
 import {
   text,
   mins,
@@ -226,8 +230,59 @@ export function mount(view, spec) {
   const title = (s) => `<h3>${esc(s)}</h3>`
   const spacer = () => '<div class="space"></div>'
   const tags = () => `<div class="tags">${dots(t['team' + a.team])}${dots(caption(a.subject), true)}</div>`
-  function showFiles() {
+  // Work in Files is the editable activity, separate from teacher notes and responses.
+  function freshURL() {
+    const url = new URL(pageURL(), location.href)
+    url.searchParams.set('fresh', '1')
+    return url.href
+  }
+  function takeFresh() {
+    const url = new URL(location.href)
+    if (url.searchParams.get('fresh') !== '1') return false
+    url.searchParams.delete('fresh')
+    history.replaceState(history.state, '', url)
+    return true
+  }
+  const keepLabel = (name) => keptWords[name][lang]
+  function keeping() {
+    if (!keptButtons().length) return ''
+    const state = keptState()
+    const choices = state === 'two' ? ['chooseHere', 'chooseAccount'] : keptButtons()
+    return title(keepPanel.title[lang]) +
+      hint(keepLabel(state), isKept() ? 'ok' : 'info') +
+      hint(keepPanel.scope[lang]) +
+      choices.map((key) =>
+        button('keep.' + key, keepLabel(key), key.startsWith('forget') ? 'x' : 'save', 'soft wide')
+      ).join('')
+  }
+  function askKeeping(key) {
+    panel = 'keeping'
+    const choosing = key === 'chooseHere' || key === 'chooseAccount'
+    const question = choosing ? 'two' : key === 'forget' && keptState() === 'elsewhere' ? 'elsewhereAsk' : key + 'Ask'
+    present(
+      keepLabel(key),
+      main(hint(keepLabel(question))) +
+        foot(button('files', keepPanel.cancel[lang], 'back', 'quiet') +
+          button('keepYes.' + key, keepLabel(key), 'ok', 'primary')),
+      'compact'
+    )
+  }
+  async function confirmKeeping(key) {
+    if (panel !== 'keeping') return
+    panel = 'writing'
+    // Only the action the user confirmed. A reply from the account may have arrived since.
+    if (keptState() === 'two') {
+      if (key === 'chooseHere' || key === 'chooseAccount')
+        await chooseKept(key === 'chooseHere' ? 'here' : 'account')
+    } else if (keptButtons().includes(key)) {
+      await pressKept(key)
+    }
+    if (panel === 'writing' && box.open) showFiles('keep.' + keptButtons()[0])
+  }
+
+  function showFiles(focus = '') {
     panel = 'files'
+    const stays = isKept() || keptState() === 'saving'
     const cfg = native.current()
     const tools = options()
     present(
@@ -244,12 +299,15 @@ export function mount(view, spec) {
               button('open', t.open, 'open', 'soft') +
               '</div>'
             : '') +
+          keeping() +
           title(t.solo) +
           row('card', t.card, 'card', t.cardHint, 'promote') +
           (native.can(cfg.redo) ? row('redo', t.redo, 'redo') : '') +
-          hint(t.fileHint, 'lock')
+          (stays ? '' : hint(t.fileHint, 'lock'))
       ),
-      'compact'
+      'compact',
+      focus,
+      Boolean(focus)
     )
   }
   function alternative() {
@@ -299,7 +357,7 @@ export function mount(view, spec) {
     present(
       t.restart,
       main(
-        `<p>${t.retryBody}</p><a class="primary wide" href="${esc(pageURL())}" rel="noopener noreferrer" target="_blank">${glyph('second')}${t.fresh}</a>` +
+        `<p>${t.retryBody}</p><a class="primary wide" href="${esc(freshURL())}" rel="noopener noreferrer" target="_blank">${glyph('second')}${t.fresh}</a>` +
           (reset ? row('reset', t.retry, 'again') : '') +
           row('files', t.filesTitle, 'file')
       ),
@@ -571,6 +629,12 @@ export function mount(view, spec) {
       case 'about':
         about()
         break
+      case 'keep':
+        askKeeping(arg)
+        break
+      case 'keepYes':
+        void confirmKeeping(arg)
+        break
       case 'files':
         showFiles()
         break
@@ -766,6 +830,23 @@ export function mount(view, spec) {
     }
   })
   sync()
+  // Plain offline previews and shared assignments carry no personal work.
+  const fresh = takeFresh()
+  const query = new URLSearchParams(location.search)
+  if (stage.dataset.place && !query.has('ddstep') && !query.has('prepare') && !query.has('tour') && !prepTime(location.search)) {
+    const place = stage.dataset.place
+    onKept((state) => {
+      if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
+      if (!isKept() && state !== 'off' && state !== 'saving') tell(keepLabel(state))
+    })
+    function beginKeeping() {
+      void openKept(browserShelf(place), fresh, portalShelf(place)).then((back) => {
+        if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
+        if (back) tell(keepPanel.restored[lang])
+      })
+    }
+    requestAnimationFrame(() => whenProjectReady(beginKeeping))
+  }
   const entry = readStep(location.search)
   if (entry >= 0) {
     step = entry

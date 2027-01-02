@@ -66,13 +66,14 @@ describe('the installed product', () => {
     expect(getUser).toHaveBeenCalledOnce()
     expect(tree.type).toBe(Notice)
   })
-  it('passes only activity data and locale to the classroom', async () => {
+  it('passes activity data, locale and an opaque storage key to the classroom', async () => {
     getUser.mockResolvedValue(fixture)
     const tree = await Home(query())
     expect(isValidElement(tree)).toBe(true)
     const props = JSON.stringify(tree.props)
     expect(props).not.toContain(fixture.token)
     expect(props).not.toContain(fixture.id)
+    expect(tree.props).toHaveProperty('place', expect.stringMatching(/^[\w-]{22}$/))
     expect(props).not.toContain(fixture.name)
     expect(props).toContain('"zh-HK"')
     expect(props).toContain('"main"')

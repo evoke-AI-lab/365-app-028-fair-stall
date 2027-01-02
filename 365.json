@@ -31,5 +31,43 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-028-fair-stall/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-028-fair-stall/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-028-fair-stall/main/catalogue/icon.png",
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "年宵",
+        "營商",
+        "庫存",
+        "定價",
+        "輪候時間",
+        "收支",
+        "機會成本"
+      ],
+      "en": [
+        "fair stall",
+        "stock",
+        "pricing",
+        "queues",
+        "revenue",
+        "costs",
+        "lost sales"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "每組決定入貨量、價格和分工，先預測哪件貨品最早售罄。開檔後，一人記下收銀數字，一人觀察排隊和離開的顧客。出現突發事件時，先說明理由才作決定。\n\n用同一批顧客再試一次，只改動一個決策。對照兩次帳簿，分開比較收入、成本、剩貨和流失的生意，最後寫下一項有數據支持的建議。",
+      "en": "Decide stock, prices and staffing. Predict which product will sell out first. One pupil follows the till and another observes the queue and departures. Explain a choice before responding to an incident.\n\nRun the same crowd again with one change. Compare receipts, costs, leftover stock and lost sales separately. Make a recommendation supported by a figure from each run."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "排隊人數增加，能否斷定賺得更多？",
+          "en": "Does a longer queue prove that the stall earned more?"
+        },
+        "answer": {
+          "zh-HK": "先核對實際成交、成本和離開的人數。長隊也可能表示服務速度不足。下一輪只改分工，看看等候和成交怎樣改變。",
+          "en": "Check completed sales, costs and departures. The queue could also reflect slower service. Change only the staffing arrangement and compare waits and completed sales."
+        }
+      }
+    ]
+  }
 }

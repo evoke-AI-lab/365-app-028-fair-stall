@@ -65,7 +65,7 @@ for (const view of course.views) {
     const built = readFileSync('public/work/' + view.key + '.js', 'utf8')
     expect(built).toContain('DD365-Response')
     expect(built).toContain('dd365-desk')
-    expect(built).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie/)
+    expect(built).not.toMatch(/localStorage|sessionStorage|document\.cookie/)
   })
 
   it(view.key + ' only shares a known step, never the open URL or the pupil’s work', async () => {
