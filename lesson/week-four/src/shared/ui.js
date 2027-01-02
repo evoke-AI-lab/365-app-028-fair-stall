@@ -1,3 +1,4 @@
+import { projectFile, readProject, watchProject } from '../../../legacy-work.mjs'
 import { classroomTexts } from '../../../../lib/i18n.ts'
 // icons: Menu X ChevronRight FileDown FolderOpen Download BookOpen Languages Maximize Minimize Printer RotateCcw Share2 Image Check CheckCheck ArrowLeft ArrowRight CircleHelp Info ChevronDown ChevronLeft Plus Minus Play Pause Save Trash2 Undo2 Redo2 RefreshCw NotebookPen CircleCheck CircleAlert Eye EyeOff Shuffle ZoomIn ZoomOut Expand Move MoveHorizontal MousePointer2 CircleDot SlidersHorizontal
 export const $ = (s, p = document) => p.querySelector(s)
@@ -91,7 +92,7 @@ export function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000)
 }
 export function saveState() {
-  const file = JSON.stringify({ format: 'DD365', version: 1, id: day, activity: spec.save() })
+  const file = JSON.stringify(projectFile(day, spec.save()))
   download(new Blob([file], { type: 'application/json' }), 'DD365-' + day + '.dd365')
   toast(tx("kdbf2f1a0fb32"))
 }
@@ -100,9 +101,7 @@ async function openFile(file) {
   try {
     if (file.size > 2_500_000) throw Error()
     const doc = JSON.parse(await file.text())
-    if (doc.format !== 'DD365' || doc.version !== 1 || doc.id !== day) throw Error()
-    const restored = spec.validate(doc.activity)
-    if (!restored) throw Error()
+    const restored = readProject(doc, day, (activity) => spec.validate(activity))
     modal(
       tx("k5902114c52bf"),
       `<p>${tx("k636f4f38bd61")}</p><div class="actions">${btn('_save', tx("k97dd8d6de73f"), 'Download')}${btn('_close', tx("k1800e4dbf3b7"))}<button id="confirmLoad" class="solid" type="button">${tx("k454e67ce328c")}</button></div>`,
@@ -110,6 +109,7 @@ async function openFile(file) {
     $('#confirmLoad').onclick = () => {
       dismiss()
       show(spec.load(restored) || spec.start)
+      window.dispatchEvent(new Event('dd365:work-change'))
       toast(tx("k4caa36f5d05c"))
     }
   } catch {
@@ -291,4 +291,5 @@ export function run(activity) {
     }
   }
   show(spec.start)
+  watchProject(day, spec, show, home, sheet)
 }

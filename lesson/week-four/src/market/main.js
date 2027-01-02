@@ -340,6 +340,12 @@ function finish() {
   show('ledger', true)
 }
 function advance(next) {
+  const frame = Math.floor(clock)
+  advanceSimulation(next)
+  // A live run changes even without a click. Persist the same whole frames as the file.
+  if (!started || Math.floor(clock) !== frame || incident) window.dispatchEvent(new Event('dd365:work-change'))
+}
+function advanceSimulation(next) {
   if (!decisionMade && next >= EVENT) {
     incident = true
     running = false
